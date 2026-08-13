@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+type: software
+title: "GuiaTypst: Guia de usos, exemplos e templates para TCC e Iniciação Científica (PIBIC e ICTSR UFSCar)"
+abstract: >-
+  Conjunto de orientações, guia prático e modelos em Typst desenvolvidos para estudantes de graduação do Curso de Licenciatura em Física do CCA/UFSCar na escrita de Trabalhos de Conclusão de Curso (TCC 1 e TCC 2) e relatórios/projetos de Iniciação Científica (PIBIC e ICTSR UFSCar).
+authors:
+  - family-names: "Teles de Carvalho Neto"
+    given-names: "João"
+    orcid: "https://orcid.org/0000-0001-7917-2478"
+repository-code: "https://github.com/jocoteles/GuiaTypst"
+url: "https://github.com/jocoteles/GuiaTypst"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.15001408
+    description: "DOI Conceitual que aponta para todas as versões do repositório no Zenodo"
+keywords:
+  - typst
+  - tcc
+  - iniciacao-cientifica
+  - pibic
+  - ufscar
+  - templates-academicos
+license: CC-BY-4.0
+version: "0.1.0"
+date-released: "2025-03-10"
