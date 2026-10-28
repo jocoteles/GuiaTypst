@@ -80,6 +80,15 @@ Apresente os dados coletados e o tratamento adotado. Nesta parte devem ser apres
 
 Tomando como base a discussão dos resultados, conclua se os objetivos propostos foram alcançados total ou parcialmente. Eventuais críticas, limitações do estudo e sugestões para trabalhos futuros devem constar neste item.
 
+= Referências Bibliográficas
+
+Apresente todas as fontes bibliográficas consultadas e citadas no relatório, seguindo as normas da ABNT.
+
+// O Typst suporta diversos formatos de bibliografia, como BibTeX (.bib) e Hayagriva (.yml).
+// Para detalhes sobre o formato YAML: https://github.com/typst/hayagriva/blob/main/docs/file-format.md
+#bibliography("referencias.yml", title: none, style:"associacao-brasileira-de-normas-tecnicas")
+
+#pagebreak
 = Produção Técnico-Científica (se houver)
 
 Informe eventuais participações do(a) aluno(a) em seminários, cursos, encontros científicos, palestras, congressos etc., desenvolvidas durante toda a vigência da pesquisa. Inclua detalhes como nome do evento, data, local e tipo de participação. Liste também publicações (artigos, resumos) ou apresentações de trabalho decorrentes do projeto.
@@ -103,13 +112,5 @@ Assinatura do(a) Orientador(a)
 = Destino do(a) Aluno(a)
 
 O(A) orientador(a) deve informar sobre o destino do(a) aluno(a): se concluiu a graduação, se ingressou na pós-graduação (indicar o nome do Programa/Universidade), se está no mercado de trabalho, etc.
-
-= Referências Bibliográficas
-
-Apresente todas as fontes bibliográficas consultadas e citadas no relatório, seguindo as normas da ABNT.
-
-// O Typst suporta diversos formatos de bibliografia, como BibTeX (.bib) e Hayagriva (.yml).
-// Para detalhes sobre o formato YAML: https://github.com/typst/hayagriva/blob/main/docs/file-format.md
-#bibliography("referencias.yml", title: none, style:"associacao-brasileira-de-normas-tecnicas")
 
 // --- Fim do Conteúdo ---
