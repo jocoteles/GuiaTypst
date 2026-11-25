@@ -279,9 +279,9 @@ acessível em: https://www.fisicaararas.ufscar.br/pt-br/assets/arquivos/4-regula
   }
   
   //Página de sumário:
-  page(align(horizon,
+  page(
     outline()
-  ))
+  )
 
   //Início da numeração de páginas:
   set page(

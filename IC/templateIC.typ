@@ -161,14 +161,14 @@ set math.vec(
 
   //Página de sumário (opcional):
   if show_sumario {
-    page(align(horizon,
+    page(
       outline(
         title: text(size: 14pt, [Sumário]), // Para "Sumário" não estar em negrito por padrão
         // Se desejar "Sumário" em negrito, usar [*Sumário*] e remover weight: "bold"
         // title: text(size: 14pt, [*Sumário*]),
         indent: 0em,
       )
-    ))
+    )
   }
 
   doc
