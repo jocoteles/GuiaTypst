@@ -43,12 +43,11 @@ com modificações mínimas e correção de erros de tamanho de fonte e redundâ
   resumo: [],
   show_resumo: false,
   show_sumario: false,
-  doc
+  doc,
 ) = {
-
   set page(
     paper: "a4",
-    margin: (left: 3cm, right: 2cm, top: 3cm, bottom: 2cm)
+    margin: (left: 3cm, right: 2cm, top: 3cm, bottom: 2cm),
   )
 
   set par(
@@ -61,34 +60,34 @@ com modificações mínimas e correção de erros de tamanho de fonte e redundâ
   set text(
     lang: "pt",
     font: fonte,
-    size: tamanhoFonteCorpoIC
+    size: tamanhoFonteCorpoIC,
   )
 
-set math.vec(
+  set math.vec(
     delim: "[",
-    gap: 1em
+    gap: 1em,
   )
-  
+
   set math.mat(
     delim: "[",
-    gap: 1em
+    gap: 1em,
   )
 
-  set math.equation(numbering: "(1)")  //Estilo de numeração das equações
+  set math.equation(numbering: "(1)") //Estilo de numeração das equações
 
-  set-num(decimal-separator: ",")  //Separador decimal usado pela função #num()
+  set-num(decimal-separator: ",") //Separador decimal usado pela função #num()
 
-  show link: it => underline(text(blue, it)) //Melhor destaque para os links
+  show link: it => if type(it.dest) == str { underline(text(blue, it)) } else { it } //Melhor destaque para os links externos
 
-  set figure.caption(position: top)      
-  
+  set figure.caption(position: top)
+
   //Estilo de numeração das seções:
   set heading(numbering: "1.")
-  
+
   //Espaçamento acima e abaixo dos títulos das seções:
   show heading: set block(
     above: 1em + espacoAcimaTitulo,
-    below: 1em + espacoAbaixoTitulo
+    below: 1em + espacoAbaixoTitulo,
   )
 
   // Adequa citação em bloco para ABNT:
@@ -96,26 +95,23 @@ set math.vec(
   show quote: it => {
     set pad(left: 4cm)
     set align(right)
-    text(size: 10pt, it)  
+    text(size: 10pt, it)
   }
-  
+
   //Capa Simplificada (adaptada da capa do TCC):
-  page({    
+  page({
     set text(hyphenate: false, weight: "bold") // Aplica bold globalmente na capa
     set par(justify: false, first-line-indent: 0em, leading: 0.6em)
     grid(
       rows: (1fr, 1fr, 1fr, 1fr, 1fr),
-      align(top + center,
-        text(size: 14pt)[
-          #upper(instituicao)\
-          #upper(departamento)
-        ]
-      ),
-      align(center,
-        text(size: 20pt,
-          upper(titulo) // O bold já vem do set text da page
-        )
-      ),
+      align(top + center, text(size: 14pt)[
+        #upper(instituicao)\
+        #upper(departamento)
+      ]),
+      align(center, text(
+        size: 20pt,
+        upper(titulo), // O bold já vem do set text da page
+      )),
       align(center, {
         if tipo_documento_ic != [] {
           text(size: 14pt, upper(tipo_documento_ic))
@@ -124,7 +120,7 @@ set math.vec(
       align(center, {
         // Para os campos de autor, orientador, etc., o bold da capa já se aplica.
         // Se um estilo diferente (não bold) for desejado aqui,
-        // precisaria de um `text(weight: "regular", ...)` específico.        
+        // precisaria de um `text(weight: "regular", ...)` específico.
         v(1em)
         if autor != none and autor != [] {
           text(size: 12pt)[Aluno(a): #autor]
@@ -132,19 +128,17 @@ set math.vec(
         }
         if orientador != none and orientador != [] {
           text(size: 12pt)[Orientador(a): #orientador]
-           v(0.5em)
+          v(0.5em)
         }
         if coorientador != none and coorientador != [] {
           text(size: 12pt)[Coorientador(a): #coorientador]
-           v(0.5em)
+          v(0.5em)
         }
       }),
-      align(bottom + center,
-        text(size: 14pt)[
-          #upper(local)\
-          #ano
-        ]
-      )
+      align(bottom + center, text(size: 14pt)[
+        #upper(local)\
+        #ano
+      ]),
     )
   })
 
@@ -152,23 +146,35 @@ set math.vec(
   if show_resumo and resumo != [] {
     page(
       align(horizon, [
-          #align(center, text(size: 14pt, [*Resumo*])) \ // Removido weight: "bold"
-          #par(first-line-indent: 0em, leading: espacamentoLinhaCorpoIC, justify: true)[#resumo]
-        ]
-      )
+        #align(center, text(size: 14pt, [*Resumo*])) \ // Removido weight: "bold"
+        #par(first-line-indent: 0em, leading: espacamentoLinhaCorpoIC, justify: true)[#resumo]
+      ]),
     )
   }
 
   //Página de sumário (opcional):
   if show_sumario {
-    page(
+    page({
+      show outline.entry.where(level: 1): it => {
+        if it.element.func() == heading and it.element.supplement == [Apêndice] {
+          link(
+            it.element.location(),
+            it.indented(
+              none,
+              [APÊNDICE #it.prefix() — #it.inner()],
+            ),
+          )
+        } else {
+          it
+        }
+      }
       outline(
         title: text(size: 14pt, [Sumário]), // Para "Sumário" não estar em negrito por padrão
         // Se desejar "Sumário" em negrito, usar [*Sumário*] e remover weight: "bold"
         // title: text(size: 14pt, [*Sumário*]),
         indent: 0em,
       )
-    )
+    })
   }
 
   doc
@@ -202,3 +208,27 @@ set math.vec(
 #let mi = text("µ")
 #let sen = math.op("sen")
 #let noi = h(-indentacao)
+
+// Formatação de apêndices conforme ABNT (NBR 14724):
+// Uso: #show: apendices (antes dos títulos de apêndice) ou #apendices[ ... ]
+#let apendices(body) = {
+  counter(heading).update(0)
+  set heading(
+    numbering: (..nums) => {
+      let vals = nums.pos()
+      if vals.len() == 1 {
+        numbering("A", vals.first())
+      } else {
+        numbering("A.1.", ..vals)
+      }
+    },
+    supplement: [Apêndice],
+  )
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    align(center, block[
+      APÊNDICE #counter(heading).display("A") --- #it.body
+    ])
+  }
+  body
+}

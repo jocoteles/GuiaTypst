@@ -75,4 +75,11 @@ Liste todas as fontes citadas no projeto, seguindo as normas da ABNT. O arquivo 
 // Para detalhes sobre o formato YAML: https://github.com/typst/hayagriva/blob/main/docs/file-format.md
 #bibliography("referencias.yml", title: none, style:"associacao-brasileira-de-normas-tecnicas")
 
+// Exemplo de apêndices (opcional) - conforme ABNT NBR 14724:
+// #show: apendices
+//
+// = Título do Apêndice <ap_exemplo>
+//
+// Conteúdo complementar elaborado pelo(a) autor(a). Referencie no texto com @ap_exemplo.
+
 // --- Fim do Conteúdo ---

@@ -80,8 +80,12 @@ No cronograma você dimensiona cada uma das etapas do desenvolvimento da pesquis
 #bibliography("referencias.yml", title: none, style:"associacao-brasileira-de-normas-tecnicas")
 
 
-= Anexos e Apêndices
+// Apêndices (opcional) - conforme ABNT NBR 14724:
+// Ative a formatação de apêndices com `#show: apendices` antes dos títulos.
+#show: apendices
 
-Apêndices são elementos complementares ao projeto e que foram elaborados pelo pesquisador. Aqui entrariam, por exemplo, questionários, formulários de pesquisa de campo ou fotografias.
+= Exemplo de Apêndice <ap_exemplo>
+
+Apêndices são elementos complementares ao projeto e que foram elaborados pelo pesquisador. Aqui entrariam, por exemplo, questionários, formulários de pesquisa de campo ou fotografias. Eles podem ser referenciados no texto com `@ap_exemplo` (ex.: @ap_exemplo).
 
 Anexos, assim como os apêndices, só devem aparecer nos projetos de pesquisa se forem extremamente necessários. São textos de autoria de outra pessoa e não do pesquisador. Por exemplo: mapas, documentos originais, fotografias batidas por outra pessoa que não o pesquisador.

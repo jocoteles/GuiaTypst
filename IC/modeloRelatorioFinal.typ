@@ -113,4 +113,11 @@ Assinatura do(a) Orientador(a)
 
 O(A) orientador(a) deve informar sobre o destino do(a) aluno(a): se concluiu a graduação, se ingressou na pós-graduação (indicar o nome do Programa/Universidade), se está no mercado de trabalho, etc.
 
+// Exemplo de apêndices (opcional) - conforme ABNT NBR 14724:
+// #show: apendices
+//
+// = Título do Apêndice <ap_exemplo>
+//
+// Conteúdo complementar elaborado pelo(a) autor(a). Referencie no texto com @ap_exemplo.
+
 // --- Fim do Conteúdo ---
