@@ -198,7 +198,13 @@ Para manter o conteúdo matemático na mesma linha do texto, use cifras sem espa
 
 #typex("O teorema de Pitágoras diz que: $z^2=x^2+y^2$.", "Exemplo com matemática na linha do texto", correto: true)
 
-#typex("O teorema de Pitágoras diz que:\n\n $ z^2=x^2+y^2 \".\" $", "Exemplo com matemática em um parágrafo próprio", correto: true)
+#typex(
+  "O teorema de Pitágoras diz que:\n\n $ z^2=x^2+y^2 \".\" $",
+  "Exemplo com matemática em um parágrafo próprio",
+  correto: true,
+)
+
+Para expressar o produto entre variáveis no modo matemático (em linha ou em bloco) é necessário intercalá-las com espaço, caso contrário haverá erro de compilação ou interpretação equivocada de função. Por exemplo: expressar o cálculo do volume como #typw("$V=xyz$") resultará em erro, enquanto #typw("$V=x y z$") resultará, corretamente, em $V=x y z$. O motivo se deve ao Typst reservar caracteres concatenados para nomes de funções, que são representadas sem itálico, como o logarítmo neperiano em #typw("$ln(2)$") que resulta em $ln(2)$. Mas, por exemplo, se $l$ e $n$ forem variáveis distintas como largura e número de passos, a largura total deve ser expressa como #box[#typw("$L=l n$")] ou #typw("$L=n l$") (que resulta em $L=l n$ ou $L=n l$) e não como #typw("$L=ln$") (que resulta, erroneamente, em $L=ln$).
 
 == Referencie expressões matemáticas em bloco pelo rótulo
 
