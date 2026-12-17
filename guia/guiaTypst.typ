@@ -97,7 +97,7 @@ Mesmo tendo estudado todos esses recursos, é normal que dúvidas ou problemas s
 
 = Usos e Exemplos mais Comuns do Typst<sec_exemplos>
 
-A seguir elencamos os exemplos de usos mais comuns encontrados nas monografias escritas em Typst pelos estudantes. Usamos uma abordagem bem direta baseada em exemplos corretos (ou bons) e incorretos (ou ruins). Nos exemplos, comandos em Typst são marcados com a cor de fundo cinza e os textos renderizados para visualização/impressão aparecem emoldurados. Em alguns exemplos utilizamos recursos do arquivo #link("https://github.com/jocoteles/GuiaTypst/TCC/templateTCC.typ")[templateTCC.typ] disponível no #link("https://github.com/jocoteles/GuiaTypst")[repositório GuiaTypst].
+A seguir elencamos os exemplos de usos mais comuns encontrados nas monografias escritas em Typst pelos estudantes. Usamos uma abordagem bem direta baseada em exemplos corretos (ou bons) e incorretos (ou ruins). Nos exemplos em bloco, os comandos em Typst são marcados com fundo verde (correto) ou vermelho (incorreto) — mantendo-se o fundo cinza para comandos citados no texto — e os textos renderizados para visualização/impressão aparecem emoldurados. Em alguns exemplos utilizamos recursos do arquivo #link("https://github.com/jocoteles/GuiaTypst/TCC/templateTCC.typ")[templateTCC.typ] disponível no #link("https://github.com/jocoteles/GuiaTypst")[repositório GuiaTypst].
 
 Como este guia está em constante desenvolvimento, a lista de exemplos pode aumentar ou alterar-se com o tempo.
 
@@ -124,13 +124,13 @@ Para realizar quebra de página, use o comando #typw("#pagebrake()"). Não fique
 
 Para citações indiretas, use a função do templateTCC #typw("#cite_indireta(<reference>)") ou use a função #typw("#cite") original do Typst com a opção prose: #typw("cite(<reference>, form: \"prose\")").
 
-#typex("O artigo de #cite(<galilei1638>, form: \"prose\") relata isso e aquilo.", "Exemplo")
+#typex("O artigo de #cite(<galilei1638>, form: \"prose\") relata isso e aquilo.", "Exemplo", correto: true)
 
 == Citações diretas
 
 Para citações diretas use simplesmente #typw("@galileu1638").
 
-#typex("Corpos de massas diferentes caem em queda livre com a mesma aceleração @galilei1638.", "Exemplo")
+#typex("Corpos de massas diferentes caem em queda livre com a mesma aceleração @galilei1638.", "Exemplo", correto: true)
 
 == Citações diretas a trechos literais
 
@@ -139,6 +139,7 @@ Para citações diretas a trechos literais longos, use o comando #typw("#quote")
 #typex(
   "#quote(attribution: [@galilei1638])[Esta simultaneidade da visão, creio, é o *único* argumento que pode ser oferecido em favor do movimento instantâneo da luz]",
   "Exemplo",
+  correto: true,
 )
 
 == Formatos de bibliografias
@@ -153,15 +154,15 @@ Embora o BibTeX seja amplamente utilizado, o formato YAML é recomendado por sua
 
 Use sempre o modo matemático para variáveis matemáticas ao longo do texto.
 
-#typex("As variáveis $m$ e $t$ designam massa e tempo, respectivamente.", "Exemplo correto")
-#typex("As variáveis m e t designam massa e tempo, respectivamente.", "Exemplo incorreto 1")
-#typex("As variáveis _m_ e _t_ designam massa e tempo, respectivamente.", "Exemplo incorreto 2")
+#typex("As variáveis $m$ e $t$ designam massa e tempo, respectivamente.", "Exemplo correto", correto: true)
+#typex("As variáveis m e t designam massa e tempo, respectivamente.", "Exemplo incorreto 1", correto: false)
+#typex("As variáveis _m_ e _t_ designam massa e tempo, respectivamente.", "Exemplo incorreto 2", correto: false)
 
 == Potências de dez no meio da frase
 
 Para potências de dez ao longo de uma frase use formatação matemática ou a função #typw("#num()").
 
-#typex("O tamanho do átomo é da ordem de $10^(-10)$ metros.", "Exemplo correto 1")
+#typex("O tamanho do átomo é da ordem de $10^(-10)$ metros.", "Exemplo correto 1", correto: true)
 
 / Exemplo correto 2: #typw("A distância Sol-Terra é igual a $num(1,5e8)$ km"). Que gera "A distância Sol-Terra é igual a $#num("1,5e8")$ km". A função #typw("#num") não é padrão do Typst e precisa ser importada no início do arquivo. Ela possui muitas outras opções de formatação que você pode utilizar conforme o caso e a conveniência. Vide https://typst.app/universe/package/zero/.
 
@@ -169,11 +170,12 @@ Para potências de dez ao longo de uma frase use formatação matemática ou a f
 
 Unidades de grandezas físicas devem ser escritas em texto normal com espaço após o valor numérico:
 
-#typex("O diâmetro da esfera é $d=12$ m.", "Exemplo correto 1")
-#typex("O diâmetro da esfera é $d=12\" m\"$.", "Exemplo correto 2 (menos desejável)")
+#typex("O diâmetro da esfera é $d=12$ m.", "Exemplo correto 1", correto: true)
+#typex("O diâmetro da esfera é $d=12\" m\"$.", "Exemplo correto 2 (menos desejável)", correto: true)
 #typex(
   "O diâmetro da esfera é $d=12 m$. Ou, o diâmetro da esfera é $d=12$ $m$. Ou ainda, o diâmetro da esfera é $d=12$ _m_.",
   "Exemplo incorreto",
+  correto: false,
 )
 
 Às vezes, a unidade pode ser indesejadamente separada do valor numérico pela quebra de linha automática do Typst. Uma forma de evitar isso é com o comando #typw("#box"):
@@ -181,20 +183,22 @@ Unidades de grandezas físicas devem ser escritas em texto normal com espaço ap
 #typex(
   "Esta é uma frase em que a largura $h=15$ cm teve a unidade separada do valor numérico devido à quebra de linha automática do Typst.",
   "Exemplo sem o comando box",
+  correto: false,
 )
 
 #typex(
   "Esta é uma frase em que a largura #box[$h=15$ cm] teve a unidade e o valor numérico mantidos juntos pelo uso do comando box.",
   "Exemplo com o comando box",
+  correto: true,
 )
 
 == Matemática em linha e em bloco
 
 Para manter o conteúdo matemático na mesma linha do texto, use cifras sem espaço delimitando o conteúdo. Para colocar o conteúdo matemático em um parágrafo separado, inclua os espaços.
 
-#typex("O teorema de Pitágoras diz que: $z^2=x^2+y^2$.", "Exemplo com matemática na linha do texto")
+#typex("O teorema de Pitágoras diz que: $z^2=x^2+y^2$.", "Exemplo com matemática na linha do texto", correto: true)
 
-#typex("O teorema de Pitágoras diz que:\n\n $ z^2=x^2+y^2 \".\" $", "Exemplo com matemática em um parágrafo próprio")
+#typex("O teorema de Pitágoras diz que:\n\n $ z^2=x^2+y^2 \".\" $", "Exemplo com matemática em um parágrafo próprio", correto: true)
 
 == Referencie expressões matemáticas em bloco pelo rótulo
 
@@ -203,16 +207,19 @@ Use rótulos (#typw("<rotulo>")) para identificar as expressões matemáticas ma
 #typex(
   "A segunda lei da Termodinâmica diz que em um sistema fechado:\n\n $ Delta S >= 0\" .\" $<eq_2alei>\n\nA @eq_2alei é uma das equações fundamentais da termodinâmica.",
   "Exemplo correto",
+  correto: true,
 )
 
 #typex(
   "A segunda lei da Termodinâmica diz que em um sistema fechado:\n\n $ Delta S >= 0\" .\" $\n\nA Equação 3 é uma das equações fundamentais da termodinâmica.",
   "Exemplo incorreto 1",
+  correto: false,
 )
 
 #typex(
   "A segunda lei da Termodinâmica diz que em um sistema fechado:\n\n $ Delta S >= 0\" .\" $\n\nA equação anterior é uma das equações fundamentais da termodinâmica.",
   "Exemplo incorreto 2",
+  correto: false,
 )
 
 == Use pontuação após equações em bloco
@@ -222,16 +229,19 @@ Equações matemáticas também fazem parte do texto e, por isso, quando for o c
 #typex(
   "A força resultante $F$ sobre um corpo em queda livre é dada por:\n\n $ F = m g \",\" $\n\n#h(-2.5em) em que $m$ é a massa e $g$ é a aceleração gravitacional.",
   "Exemplo correto 1",
+  correto: true,
 )
 
 #typex(
   "As equações:\n\n$ Delta U = Q + W \" e\" $\n$ E = K + U $\n\n#h(-2.5em) expressam o princípio da conservação da energia.",
   "Exemplo correto 2",
+  correto: true,
 )
 
 #typex(
   "A força resultante $F$ sobre um corpo é dada por:\n\n $ F = m a $\n\nEssa é a forma matemática simplificada da 2ª lei de Newton.",
   "Exemplo incorreto",
+  correto: false,
 )
 
 
@@ -246,21 +256,25 @@ Use aspas para escrever texto normal dentro do modo matemático. Um exemplo dess
 #typex(
   "A massa grande e a massa pequena são designadas por $m_\"g\"$ e $m_\"p\"$, respectivamente. Ou $m_\"gra\"$ e $m_\"peq\"$, etc.",
   "Exemplo correto 1",
+  correto: true,
 )
 #typex(
   "A massa grande e a massa pequena são designadas por $m_g$ e $m_p$\", respectivamente. Ou $m_(g r a)$\" e $m_(p e q)$\", etc.",
   "Exemplo incorreto 1",
+  correto: false,
 )
 #typex(
   "O deslocamento quadrático médio das partículas é calculado por $frac(1, N) sum_(i=1)^(N) Delta x_i^2$.",
   "Exemplo correto 2",
+  correto: true,
 )
 #typex(
   "O deslocamento quadrático médio das partículas é calculado por $frac(1, N) sum_(\"i\"=1)^(N) Delta x_\"i\"^2$.",
   "Exemplo incorreto 2",
+  correto: false,
 )
-#typex("O valor da radiância espectral é dado por $\"Rad\"(nu)$.", "Exemplo correto 3")
-#typex("O valor da radiância espectral é dado por $R a d (nu)$.", "Exemplo incorreto 3")
+#typex("O valor da radiância espectral é dado por $\"Rad\"(nu)$.", "Exemplo correto 3", correto: true)
+#typex("O valor da radiância espectral é dado por $R a d (nu)$.", "Exemplo incorreto 3", correto: false)
 
 Mas o Typst reconhece as funções matemáticas padrão, que não precisam ser escritas entre aspas. Por exemplo:
 
@@ -278,6 +292,7 @@ Sabemos que o separador decimal correto exigido pela ABNT é a vírgula. Em modo
 #typex(
   "A conversão de centímetros para polegadas é dada pela expressão $p = q/\"2,54\"$ com $q$ em cm.",
   "Exemplo correto",
+  correto: true,
 )
 
 == Utilize o pacote physica
@@ -291,6 +306,7 @@ O Typst possui um comando pré-definido para definições. Prefira ele a listas 
 #typex(
   "/ Spin: momento angular intrínseco de uma partícula, sem equivalente clássico, que influencia suas interações e estatísticas quânticas.",
   "Exemplo",
+  correto: true,
 )
 
 == Imagens, tabelas e quadros
@@ -305,6 +321,7 @@ image(\"figuras/Galileu1.png\"),
 #align(center)[Fonte: #cite(<galilei1638>, form: \"prose\")]
 \nNa @fig_galileu1, Galileu aplica o método científico ao estudo da resistência de vigas.",
   "Exemplo correto de imagem e citação à imagem",
+  correto: true,
 )
 
 #typex(
@@ -313,6 +330,7 @@ image(\"figuras/Galileu1.png\")
 ) <fig_galileu2>\n\nNa figura acima, Galileu aplica o método científico ao estudo da resistência de vigas.
 ",
   "Exemplo incorreto de imagem e de citação à imagem",
+  correto: false,
 )
 
 #typex(
@@ -333,6 +351,7 @@ image(\"figuras/Galileu1.png\")
 #align(center)[Fonte: Elaborado pelo autor.]
 \nNa @tab_quedalivre estão organizadas algumas medidas de queda livre de uma esfera metálica.",
   "Exemplo correto de tabela e citação à tabela",
+  correto: true,
 )
 
 #typex(
@@ -349,6 +368,7 @@ image(\"figuras/Galileu1.png\")
   )\n\nNa tabela anterior estão organizadas algumas medidas de queda livre de uma esfera metálica.
 ",
   "Exemplo incorreto de tabela e de citação à tabela",
+  correto: false,
 )
 
 #typex(
@@ -368,6 +388,7 @@ image(\"figuras/Galileu1.png\")
 #align(center)[Fonte: Elaborado pela autora.]
 \nO @qua_cientistas ilustra apenas uma das principais contribuições de alguns dos cientistas mais eminentes da Física.",
   "Exemplo correto de quadro",
+  correto: true,
 )
 
 Repare que para a construção do quadro usa-se a mesma função da tabela (#typw("#table()")), mas é necessário incluir as opções #typw("kind: quadro") e #typw("supplement: Quadro") para que o elemento seja referenciado pela palavra "Quadro".
